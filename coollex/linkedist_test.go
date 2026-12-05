@@ -19,7 +19,6 @@ import (
 func BenchmarkLinkedList(b *testing.B) {
 	for n := 0; n < b.N; n++ {
 		list, _ := NewLinkedList(benchAlgorithmN, benchAlgorithmK)
-		_ = list
 		for list.hasNext() {
 			list.next()
 		}
@@ -30,29 +29,27 @@ func BenchmarkLinkedList(b *testing.B) {
 // That is, the number of elements to choose from, or n.
 const (
 	benchmarkNewLinkedListHigh   = uint(360_000_000) //
-	benchMarkNewLinkedListMedium = uint(780_000)
+	benchmarkNewLinkedListMedium = uint(780_000)
 	benchmarkNewLinkedListLow    = uint(90)
 )
 
-func BenchmarkNewLinkedListLow(b *testing.B) {
-	lo := benchmarkNewLinkedListLow / 3
+// benchmarkNewLinkedList benchmarks the construction of a list with `n` nodes
+func benchmarkNewLinkedList(b *testing.B, n uint) {
 	for i := 0; i < b.N; i++ {
-		_ = newLinkedList(lo*2, lo)
+		_ = newLinkedList(n/2, n/2)
 	}
+}
+
+func BenchmarkNewLinkedListLow(b *testing.B) {
+	benchmarkNewLinkedList(b, benchmarkNewLinkedListLow)
 }
 
 func BenchmarkNewLinkedListMedium(b *testing.B) {
-	md := benchMarkNewLinkedListMedium / 3
-	for i := 0; i < b.N; i++ {
-		_ = newLinkedList(md*2, md)
-	}
+	benchmarkNewLinkedList(b, benchmarkNewLinkedListMedium)
 }
 
 func BenchmarkNewLinkedListHigh(b *testing.B) {
-	up := benchmarkNewLinkedListHigh / 3
-	for i := 0; i < b.N; i++ {
-		_ = newLinkedList(up*2, up)
-	}
+	benchmarkNewLinkedList(b, benchmarkNewLinkedListHigh)
 }
 
 func TestValueTrueNodes(t *testing.T) {
