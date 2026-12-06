@@ -15,20 +15,14 @@ import (
 	"testing"
 )
 
+// Integers of various densities for benchmarking `elements32`,
+// where "density" is the ratio of the number 1-bits and the number 0-bits.
 const (
 	benchElementsLowDensity32  int32 = 0b0110_0000_0000_0000_0000_0000_0000_0000
 	benchElementsMidDensity32  int32 = 0b0111_1000_1111_0000_1111_0000_1111_0000
 	benchElementsHighDensity32 int32 = 0b0001_1111_1111_1111_1111_1111_1111_1111
 )
 
-func BenchmarkComputerWord32(b *testing.B) {
-	for n := 0; n < b.N; n++ {
-		w, _ := NewComputerWord32(benchAlgorithmN, benchAlgorithmK)
-		for w.hasNext() {
-			w.next()
-		}
-	}
-}
 func BenchmarkElementsLowDensity32(b *testing.B) {
 	for i := 0; i < b.N; i++ {
 		for e := range elements32(benchElementsLowDensity32) {
@@ -63,6 +57,15 @@ func BenchmarkElements32(b *testing.B) {
 		}
 	}
 }
+func BenchmarkComputerWord32(b *testing.B) {
+	for n := 0; n < b.N; n++ {
+		w, _ := NewComputerWord32(benchAlgorithmN, benchAlgorithmK)
+		for w.hasNext() {
+			w.next()
+		}
+	}
+}
+
 func TestElements32(t *testing.T) {
 	coollex, _ := NewComputerWord32(31, 2)
 	for combination := range coollex.Words() {
@@ -79,7 +82,6 @@ func TestElements32(t *testing.T) {
 		}
 	}
 }
-
 func TestComputerWord32(t *testing.T) {
 	testCoollex(t, construct(NewComputerWord32))
 

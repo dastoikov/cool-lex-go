@@ -28,7 +28,7 @@ func BenchmarkLinkedList(b *testing.B) {
 // Number of nodes for benchmarking newLinkedList.
 // That is, the number of elements to choose from, or n.
 const (
-	benchmarkNewLinkedListHigh   = uint(360_000_000) //
+	benchmarkNewLinkedListHigh   = uint(360_000_000)
 	benchmarkNewLinkedListMedium = uint(780_000)
 	benchmarkNewLinkedListLow    = uint(90)
 )

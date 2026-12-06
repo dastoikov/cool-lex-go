@@ -15,20 +15,14 @@ import (
 	"testing"
 )
 
+// Integers of various densities for benchmarking `elements64`,
+// where "density" is the ratio of the number 1-bits and the number 0-bits.
 const (
 	benchElementsLowDensity64  int64 = 0b0110_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000
 	benchElementsMidDensity64  int64 = 0b0111_1000_1111_0000_1111_0000_1111_0000_1111_0000_1111_0000_1111_0000_1111_0000
 	benchElementsHighDensity64 int64 = 0b0001_1111_1111_1111_1111_1111_1111_1111_1111_1111_1111_1111_1111_1111_1111_1111
 )
 
-func BenchmarkComputerWord64(b *testing.B) {
-	for n := 0; n < b.N; n++ {
-		w, _ := NewComputerWord64(benchAlgorithmN, benchAlgorithmK)
-		for w.hasNext() {
-			w.next()
-		}
-	}
-}
 func BenchmarkElementsLowDensity64(b *testing.B) {
 	for i := 0; i < b.N; i++ {
 		for e := range elements64(benchElementsLowDensity64) {
@@ -63,6 +57,15 @@ func BenchmarkElements64(b *testing.B) {
 		}
 	}
 }
+func BenchmarkComputerWord64(b *testing.B) {
+	for n := 0; n < b.N; n++ {
+		w, _ := NewComputerWord64(benchAlgorithmN, benchAlgorithmK)
+		for w.hasNext() {
+			w.next()
+		}
+	}
+}
+
 func TestElements64(t *testing.T) {
 	coollex, _ := NewComputerWord64(63, 2)
 	for combination := range coollex.Words() {

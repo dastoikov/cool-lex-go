@@ -29,15 +29,15 @@ type coollexAlgorithm interface {
 // Cool-lex algorithms, in order to facilitate uniform testing.
 type coollexConstructor func(n, k uint) (coollexAlgorithm, error)
 
-// construct adapts a Cool-lex algorithm constructor function so that it
+// construct adapts an actual Cool-lex algorithm constructor function so it
 // appears to be returning a `coollexAlgorithm`.
 func construct[T any, PT interface {
 	*T
 	coollexAlgorithm
 }](f func(uint, uint) (T, error)) coollexConstructor {
 	return func(n, k uint) (coollexAlgorithm, error) {
-		w, err := f(n, k)
-		var ptr PT = &w
+		g, err := f(n, k)
+		var ptr PT = &g
 		return ptr, err
 	}
 }
@@ -68,7 +68,7 @@ func (c coollexConstructor) verifyCombsEmpty(n, k uint) error {
 //   - the number of combinations where each element occurred is correct
 //
 // It does not test combinations are yielded in Cool-lex order.
-// It returns an error if `generator` fails to yield combinations.
+// It returns an error if the algorithm does not yield any combinations.
 func (c coollexConstructor) verifyCombs(n, k uint) error {
 	// how many times (value at index) an element (index in slice) appeared in a combination
 	hits := make([]uint, n)
